@@ -89,7 +89,7 @@
 
       // Inject styles
       var css =
-        '\n      .figure-zoom-wrapper img[data-zoomable]{ cursor: zoom-in; }\n      #figure-zoom-modal{ position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.85); z-index:9999; }\n      #figure-zoom-modal.show{ display:flex; }\n      #figure-zoom-modal img{ max-width:95%; max-height:95%; box-shadow:0 10px 30px rgba(0,0,0,0.5); border-radius:4px; }\n      #figure-zoom-modal .figure-zoom-close{ position:absolute; top:18px; right:22px; color:#fff; font-size:28px; cursor:pointer; background:transparent; border:none; }\n    ';
+        '\n      .figure-zoom-wrapper img[data-zoomable]{ cursor: zoom-in; }\n      #figure-zoom-modal{ position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.85); z-index:9999; }\n      #figure-zoom-modal.show{ display:flex; }\n      #figure-zoom-modal.zoomed-full{ display:block; overflow:auto; padding:24px; text-align:center; }\n      #figure-zoom-modal img{ max-width:95%; max-height:95%; box-shadow:0 10px 30px rgba(0,0,0,0.5); border-radius:4px; cursor:zoom-in; }\n      #figure-zoom-modal.zoomed-full img{ max-width:none; max-height:none; cursor:zoom-out; }\n      #figure-zoom-modal .figure-zoom-close{ position:fixed; top:18px; right:22px; color:#fff; font-size:28px; cursor:pointer; background:rgba(0,0,0,0.45); border:none; border-radius:50%; width:40px; height:40px; line-height:36px; z-index:10000; }\n    ';
       var s = document.createElement('style');
       s.appendChild(document.createTextNode(css));
       document.head.appendChild(s);
@@ -109,6 +109,7 @@
         else modalImg.removeAttribute('alt');
         if (title) modalImg.title = title;
         else modalImg.removeAttribute('title');
+        modal.classList.remove('zoomed-full');
         modal.classList.add('show');
         // prevent page scroll
         document.documentElement.style.overflow = 'hidden';
@@ -116,13 +117,17 @@
       }
 
       function closeModal() {
-        modal.classList.remove('show');
+        modal.classList.remove('show', 'zoomed-full');
         modalImg.src = '';
         document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
       }
 
-      // Close interactions
+      // Toggle 1:1 full-resolution view when clicking the image; close on backdrop/button
+      modalImg.addEventListener('click', function (e) {
+        e.stopPropagation();
+        modal.classList.toggle('zoomed-full');
+      });
       modal.addEventListener('click', function (e) {
         if (e.target === modal || e.target === btnClose) closeModal();
       });

@@ -6,7 +6,7 @@ location: "Global Cyber Conference"
 permalink: /talks/avoiding-the-hook-phishing-awareness/
 excerpt: "A session about phishing awareness, challenges, dos and don’ts, and why phishing is still a big problem in cybersecurity."
 link: "https://globalcyberconference.com/"
-slides: "../../assets/pdf/presentations/OptiPhish_GCC23_Presentation.pdf"
+slides: "/assets/pdf/presentations/OptiPhish_GCC23_Presentation.pdf"
 ---
 
 Lately, I had the pleasure to talk about phishing awareness at the Global Cyber Conference in September 2023.
